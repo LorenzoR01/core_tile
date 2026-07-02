@@ -2,7 +2,7 @@
 `include "axi/assign.svh"
 
 module sargantana_soc_wrap
-  import hpdcache_pkg::*;
+  import hpdcache_pkg_sarg::*;
   import test_types_pkg::*;
 #(
   parameter int unsigned AxiAddrWidth      = 64,
@@ -273,6 +273,9 @@ module sargantana_soc_wrap
     .mst_resp_i  ( mux_resp )
   );
 
+  // ==========================================================================
+  // 5. Bypass Serializer (MUX directly drives flat AXI outputs)
+  // ==========================================================================
   assign axi_mst_ar_valid_o  = mux_req.ar_valid;
   assign axi_mst_ar_addr_o   = mux_req.ar.addr;
   assign axi_mst_ar_id_o     = mux_req.ar.id;
